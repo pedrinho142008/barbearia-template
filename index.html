@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="REIGN Barber Co. — precision cuts, premium service and an unmatched grooming experience.">
+  <title>REIGN Barber Co. | Elevate Your Look</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070707;
+      --panel: #0d0d0d;
+      --panel-2: #111111;
+      --panel-3: #171717;
+      --line: #282521;
+      --line-soft: rgba(255,255,255,.09);
+      --gold: #c9a45f;
+      --gold-light: #e5c27d;
+      --gold-dark: #8e6c35;
+      --text: #f4f1eb;
+      --muted: #a09b91;
+      --muted-2: #74716b;
+      --white: #fff;
+      --font-head: 'Barlow Condensed', Impact, sans-serif;
+      --font-body: 'DM Sans', Arial, sans-serif;
+      --max: 1390px;
+      --radius: 5px;
+      --shadow: 0 18px 55px rgba(0,0,0,.38);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 13px; line-height: 1.55; overflow-x: hidden; }
+    body.no-scroll { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    .container { width: min(var(--max), calc(100% - 58px)); margin-inline: auto; }
+    .gold { color: var(--gold); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--gold); font-size: 9px; letter-spacing: 2.6px; text-transform: uppercase; font-weight: 700; }
+    .eyebrow::before { content: ''; width: 23px; height: 1px; background: var(--gold); }
+    .section { padding: 31px 0 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 17px; }
+    .section-title { margin: 0; font: 700 clamp(23px, 2.4vw, 31px)/.95 var(--font-head); letter-spacing: .8px; text-transform: uppercase; }
+    .section-sub { color: var(--muted); margin: 7px 0 0; font-size: 11px; }
+    .view-link { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; color: #ded8cc; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .9px; transition: color .2s; }
+    .view-link:hover { color: var(--gold-light); }
+    .view-link span { color: var(--gold); font-size: 16px; }
+    .gold-btn { border: 1px solid var(--gold); background: linear-gradient(135deg, #e2c17d, #b38a49); color: #17120b; padding: 12px 18px; border-radius: 3px; font: 700 10px var(--font-body); letter-spacing: .7px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: transform .2s, filter .2s, box-shadow .2s; box-shadow: 0 5px 18px rgba(201,164,95,.08); }
+    .gold-btn:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 8px 22px rgba(201,164,95,.18); }
+    .outline-btn { border: 1px solid #56514a; color: #eee9df; background: rgba(0,0,0,.2); padding: 11px 18px; border-radius: 3px; font-size: 9px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; cursor: pointer; transition: .2s; }
+    .outline-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+    .icon { width: 17px; height: 17px; display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Header */
+    .site-header { height: 73px; position: sticky; top: 0; z-index: 50; background: rgba(5,5,5,.93); border-bottom: 1px solid rgba(255,255,255,.07); backdrop-filter: blur(16px); }
+    .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 170px; }
+    .brand-mark { width: 35px; height: 35px; border: 1px solid var(--gold); color: var(--gold-light); display: grid; place-items: center; font: 700 22px var(--font-head); transform: rotate(45deg); }
+    .brand-mark span { transform: rotate(-45deg); }
+    .brand-name { display: flex; flex-direction: column; line-height: .95; }
+    .brand-name strong { font: 800 22px var(--font-head); letter-spacing: 2.4px; }
+    .brand-name small { color: var(--gold); font-size: 7px; letter-spacing: 3.2px; margin-top: 4px; }
+    .nav { display: flex; align-items: center; gap: clamp(15px, 2.1vw, 29px); }
+    .nav a { color: #bbb6ad; font-size: 9px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; transition: color .2s; }
+    .nav a:hover, .nav a.active { color: var(--gold-light); }
+    .header-actions { display: flex; align-items: center; gap: 14px; }
+    .header-phone { color: #d9d2c6; font-size: 10px; white-space: nowrap; }
+    .header-phone b { color: var(--gold); margin-right: 5px; }
+    .header-book { padding: 10px 14px; font-size: 8px; }
+    .menu-toggle { display: none; width: 40px; height: 40px; border: 1px solid var(--line); background: #101010; border-radius: 3px; cursor: pointer; }
+
+    /* Hero */
+    .hero { min-height: 490px; position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=2200&q=88') center 40%/cover no-repeat; filter: saturate(.62) brightness(.57); }
+    .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #050505 0%, rgba(5,5,5,.96) 20%, rgba(5,5,5,.55) 49%, rgba(5,5,5,.54) 70%, #050505 100%), linear-gradient(0deg, #070707 0%, transparent 30%, rgba(0,0,0,.1) 100%); }
+    .hero-inner { min-height: 490px; display: grid; grid-template-columns: minmax(260px, 1fr) minmax(310px, 390px); align-items: center; gap: clamp(25px, 7vw, 105px); padding-top: 30px; padding-bottom: 34px; }
+    .hero-copy { max-width: 610px; padding: 18px 0 22px; }
+    .hero-kicker { color: var(--gold-light); font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; }
+    .hero h1 { margin: 0; font: 800 clamp(52px, 7.2vw, 91px)/.82 var(--font-head); letter-spacing: .2px; text-transform: uppercase; max-width: 590px; }
+    .hero h1 span { display: block; }
+    .hero-script { margin: 12px 0 17px; color: var(--gold-light); font: italic 600 clamp(22px, 3.4vw, 37px)/1 var(--font-head); letter-spacing: .5px; text-transform: uppercase; }
+    .hero-desc { color: #c4beb4; font-size: 11px; max-width: 290px; line-height: 1.65; margin: 0 0 21px; }
+    .hero-buttons { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .hero-buttons .gold-btn { min-width: 142px; }
+    .hero-trust { display: flex; gap: clamp(14px, 3vw, 34px); flex-wrap: wrap; margin-top: 40px; }
+    .trust-item { display: flex; gap: 9px; align-items: center; min-width: 112px; }
+    .trust-icon { color: var(--gold); width: 27px; height: 27px; border: 1px solid rgba(201,164,95,.45); display: grid; place-items: center; border-radius: 50%; font-size: 13px; }
+    .trust-item b { display: block; color: #e6e0d6; font-size: 8px; letter-spacing: .6px; text-transform: uppercase; }
+    .trust-item small { display: block; color: var(--muted); font-size: 8px; margin-top: 2px; }
+    .quick-book { width: 100%; max-width: 390px; justify-self: end; padding: 22px 22px 20px; border: 1px solid rgba(201,164,95,.24); border-top: 2px solid var(--gold); background: rgba(8,8,8,.9); box-shadow: var(--shadow); backdrop-filter: blur(9px); }
+    .quick-book h2 { font: 700 21px var(--font-head); text-transform: uppercase; margin: 0 0 4px; letter-spacing: .7px; }
+    .quick-book .small-note { color: var(--muted); font-size: 9px; margin: 0 0 15px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 9px; }
+    .field label { color: #aaa49a; font-size: 8px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    .field input, .field select { width: 100%; min-height: 39px; background: #111; color: #e9e4db; border: 1px solid #302e2a; border-radius: 2px; padding: 0 11px; outline: none; font-size: 10px; color-scheme: dark; }
+    .field input:focus, .field select:focus { border-color: var(--gold); }
+    .quick-book .gold-btn { width: 100%; margin-top: 4px; min-height: 40px; }
+    .quick-foot { color: #78736a; text-align: center; font-size: 8px; margin: 10px 0 0; }
+
+    /* Booking steps strip */
+    .steps-wrap { margin-top: -1px; background: #0b0b0b; border-top: 1px solid #1b1a18; border-bottom: 1px solid #24211d; }
+    .steps { min-height: 69px; display: grid; grid-template-columns: repeat(6, 1fr); align-items: center; }
+    .step { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 8px; border-right: 1px solid rgba(255,255,255,.06); }
+    .step:last-child { border: 0; }
+    .step-icon { width: 27px; height: 27px; border: 1px solid #51442e; color: var(--gold); border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; font-size: 12px; }
+    .step b { display: block; color: #e5dfd4; font-size: 8px; text-transform: uppercase; letter-spacing: .6px; }
+    .step small { display: block; color: #817c73; font-size: 8px; margin-top: 2px; }
+
+    /* Services */
+    .card-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .service-card { min-width: 0; background: #0d0d0d; border: 1px solid #292724; transition: transform .22s, border-color .22s, box-shadow .22s; overflow: hidden; }
+    .service-card:hover { transform: translateY(-4px); border-color: #8e713f; box-shadow: 0 13px 30px rgba(0,0,0,.35); }
+    .service-photo { height: 135px; position: relative; overflow: hidden; background: #1a1712; }
+    .service-photo::after { content: ''; position: absolute; inset: 35% 0 0; background: linear-gradient(0deg, rgba(0,0,0,.75), transparent); }
+    .service-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72) brightness(.78); transition: transform .5s; }
+    .service-card:hover .service-photo img { transform: scale(1.06); }
+    .service-symbol { position: absolute; z-index: 1; left: 12px; bottom: 9px; color: var(--gold-light); font-size: 18px; text-shadow: 0 2px 6px #000; }
+    .service-info { padding: 10px 11px 12px; }
+    .service-info h3 { margin: 0 0 3px; font: 700 18px var(--font-head); letter-spacing: .4px; text-transform: uppercase; }
+    .service-info p { min-height: 28px; margin: 0 0 8px; color: var(--muted); font-size: 9px; }
+    .service-bottom { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+    .price { color: var(--gold-light); font: 700 17px var(--font-head); }
+    .mini-btn { border: 1px solid #625238; color: #ddd4c5; background: transparent; padding: 6px 8px; border-radius: 2px; font-size: 7px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; cursor: pointer; }
+    .mini-btn:hover { background: var(--gold); color: #17120b; }
+
+    /* Barbers */
+    .barber-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .barber-card { background: #0d0d0d; border: 1px solid #292724; overflow: hidden; text-align: center; transition: border .2s, transform .2s; }
+    .barber-card:hover { border-color: #8e713f; transform: translateY(-3px); }
+    .barber-photo { height: 166px; overflow: hidden; position: relative; background: #161616; }
+    .barber-photo::after { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(0deg, rgba(0,0,0,.65), transparent); }
+    .barber-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 27%; filter: saturate(.72) brightness(.78); transition: transform .5s; }
+    .barber-card:hover img { transform: scale(1.05); }
+    .barber-info { padding: 9px 7px 11px; }
+    .barber-info h3 { font: 700 18px var(--font-head); margin: 0; letter-spacing: .8px; text-transform: uppercase; }
+    .barber-info p { color: var(--muted); font-size: 8px; margin: 1px 0 7px; }
+    .stars { color: var(--gold); font-size: 11px; letter-spacing: 1px; }
+    .socials { display: flex; justify-content: center; gap: 5px; margin-top: 9px; }
+    .socials a { width: 19px; height: 19px; display: grid; place-items: center; border: 1px solid #3a3833; border-radius: 50%; color: #a8a196; font-size: 8px; transition: .2s; }
+    .socials a:hover { color: #111; background: var(--gold); border-color: var(--gold); }
+
+    /* Pricing and calendar */
+    .booking-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr); gap: 16px; align-items: stretch; }
+    .pricing-panel, .calendar-panel { border: 1px solid #292724; background: #0d0d0d; padding: 17px; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .panel-heading h3 { margin: 0; font: 700 21px var(--font-head); text-transform: uppercase; letter-spacing: .6px; }
+    .panel-heading span { color: var(--muted); font-size: 8px; text-transform: uppercase; letter-spacing: .7px; }
+    .package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; height: calc(100% - 37px); }
+    .package { border: 1px solid #34312b; background: #10100f; padding: 13px 11px; display: flex; flex-direction: column; position: relative; min-width: 0; }
+    .package.featured { border-color: var(--gold-dark); background: linear-gradient(160deg, rgba(201,164,95,.1), #10100f 45%); }
+    .popular { position: absolute; top: 0; right: 0; padding: 4px 7px; background: var(--gold); color: #15100a; font-size: 6px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; }
+    .package h4 { font: 600 15px var(--font-head); text-transform: uppercase; margin: 0 0 5px; }
+    .package .package-price { font: 700 27px var(--font-head); color: var(--text); margin-bottom: 3px; }
+    .package > small { color: var(--muted); font-size: 8px; padding-bottom: 10px; border-bottom: 1px solid #2a2824; }
+    .package ul { padding: 0; margin: 11px 0 15px; list-style: none; flex: 1; }
+    .package li { color: #c5beb1; font-size: 8px; margin: 7px 0; display: flex; gap: 6px; }
+    .package li::before { content: '✓'; color: var(--gold); font-weight: 700; }
+    .package .outline-btn, .package .gold-btn { width: 100%; padding: 9px 5px; font-size: 7px; }
+    .calendar-panel { display: flex; flex-direction: column; }
+    .calendar-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(145px, .85fr); gap: 15px; flex: 1; }
+    .calendar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .calendar-top strong { font: 600 18px var(--font-head); }
+    .calendar-nav { display: flex; gap: 5px; }
+    .calendar-nav button { width: 25px; height: 25px; border: 1px solid #3a352d; background: #141414; color: var(--gold); border-radius: 2px; cursor: pointer; }
+    .calendar-nav button:disabled { opacity: .3; cursor: default; }
+    .weekdays, .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .weekdays span { color: #898378; font-size: 8px; padding: 4px 0 7px; }
+    .day { min-width: 0; aspect-ratio: 1; display: grid; place-items: center; border: 1px solid transparent; background: transparent; color: #cfc8bc; border-radius: 50%; font-size: 9px; cursor: pointer; }
+    .day:hover:not(:disabled) { border-color: var(--gold-dark); }
+    .day.selected { color: #17110a; background: var(--gold); font-weight: 800; }
+    .day:disabled { color: #4f4b44; cursor: default; }
+    .day.empty { pointer-events: none; }
+    .times-title { font: 600 17px var(--font-head); margin: 0 0 9px; text-transform: uppercase; }
+    .time-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .time-btn { background: #131313; color: #c9c2b6; border: 1px solid #33302b; border-radius: 2px; padding: 8px 4px; font-size: 8px; cursor: pointer; transition: .2s; }
+    .time-btn:hover { border-color: var(--gold); }
+    .time-btn.selected { background: var(--gold); color: #161109; border-color: var(--gold); font-weight: 800; }
+    .time-hint { color: var(--muted-2); font-size: 8px; margin: 10px 0 0; }
+    .booking-details { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .booking-details .field { margin: 0; }
+    .calendar-submit { width: 100%; margin-top: 10px; }
+    .selected-summary { color: var(--muted); font-size: 8px; margin: 9px 0 0; text-align: center; }
+
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; }
+    .gallery-item { height: 140px; border: 1px solid #2a2824; background: #111; padding: 0; overflow: hidden; cursor: zoom-in; position: relative; }
+    .gallery-item::after { content: '↗'; position: absolute; right: 9px; bottom: 7px; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,.65); color: var(--gold-light); opacity: 0; transition: opacity .2s; }
+    .gallery-item:hover::after { opacity: 1; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.68) brightness(.78); transition: transform .45s, filter .3s; }
+    .gallery-item:hover img { transform: scale(1.06); filter: saturate(.9) brightness(.95); }
+
+    /* Reviews and membership */
+    .review-membership { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+    .reviews-panel, .membership-panel { border: 1px solid #292724; background: #0d0d0d; padding: 18px; min-width: 0; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .review-card { padding: 10px; background: #111; border: 1px solid #24221f; min-width: 0; }
+    .review-card .stars { font-size: 10px; }
+    .review-card p { color: #c4beb4; font-size: 9px; line-height: 1.55; margin: 8px 0 12px; min-height: 43px; }
+    .review-author { display: flex; align-items: center; gap: 7px; }
+    .avatar { width: 25px; height: 25px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 50%; background: #51402a; color: #f1d69d; font: 700 12px var(--font-head); }
+    .review-author b { display: block; font-size: 8px; text-transform: uppercase; }
+    .review-author small { display: block; color: var(--muted); font-size: 7px; }
+    .review-dots { display: flex; justify-content: center; gap: 5px; margin-top: 13px; }
+    .review-dots i { width: 5px; height: 5px; background: #514b41; border-radius: 50%; }
+    .review-dots i:first-child { background: var(--gold); width: 15px; border-radius: 8px; }
+    .membership-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 130px; gap: 12px; align-items: center; background: radial-gradient(circle at 80% 50%, rgba(201,164,95,.13), transparent 37%), #0d0d0d; }
+    .membership-panel::before { content: '♛'; position: absolute; right: 33px; top: -45px; color: rgba(201,164,95,.06); font-size: 180px; }
+    .membership-copy { position: relative; z-index: 1; }
+    .membership-title { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+    .membership-title span { color: var(--gold); font-size: 22px; }
+    .membership-title h3 { margin: 0; font: 700 22px var(--font-head); text-transform: uppercase; }
+    .membership-copy p { color: var(--muted); font-size: 9px; margin: 0 0 10px; }
+    .membership-copy ul { list-style: none; padding: 0; margin: 0 0 13px; }
+    .membership-copy li { color: #cfc8bc; font-size: 8px; margin: 6px 0; }
+    .membership-copy li::before { content: '✓'; color: var(--gold); margin-right: 7px; }
+    .member-card { position: relative; z-index: 1; padding: 13px 10px; height: 93px; border: 1px solid #8a713e; border-radius: 6px; transform: rotate(-7deg); background: linear-gradient(135deg, #2b2821, #090909 65%); box-shadow: 0 13px 25px #000; text-align: center; }
+    .member-card .crown { color: var(--gold); font-size: 16px; }
+    .member-card strong { display: block; font: 700 17px var(--font-head); letter-spacing: 2px; }
+    .member-card small { display: block; color: var(--gold-light); font-size: 6px; letter-spacing: 2px; }
+    .member-card em { display: block; margin-top: 8px; color: #92856d; font-size: 6px; font-style: normal; letter-spacing: 1.5px; }
+
+    /* Blog */
+    .blog-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .blog-card { border: 1px solid #292724; background: #0d0d0d; overflow: hidden; transition: transform .2s, border-color .2s; }
+    .blog-card:hover { transform: translateY(-3px); border-color: #79603a; }
+    .blog-photo { height: 128px; overflow: hidden; }
+    .blog-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.65) brightness(.76); transition: transform .45s; }
+    .blog-card:hover img { transform: scale(1.05); }
+    .blog-content { padding: 10px 11px 12px; }
+    .blog-content time { color: var(--gold); font-size: 7px; text-transform: uppercase; letter-spacing: .8px; }
+    .blog-content h3 { margin: 5px 0 7px; font: 600 18px/1.02 var(--font-head); text-transform: uppercase; }
+    .blog-content p { color: var(--muted); font-size: 8px; margin: 0 0 8px; }
+    .read-more { color: var(--gold-light); font-size: 8px; font-weight: 700; }
+
+    /* Footer */
+    .footer { margin-top: 31px; padding-top: 22px; background: #0b0b0b; border-top: 1px solid #28251f; }
+    .footer-main { display: grid; grid-template-columns: 1fr 1.25fr .8fr .8fr; gap: 14px; padding-bottom: 23px; }
+    .footer h3 { margin: 0 0 11px; font: 700 20px var(--font-head); text-transform: uppercase; }
+    .footer p, .footer a, .footer li { color: #9a958b; font-size: 9px; }
+    .footer p { margin: 4px 0; }
+    .footer a:hover { color: var(--gold-light); }
+    .footer-logo { margin-bottom: 12px; }
+    .footer-social { display: flex; gap: 7px; margin-top: 12px; }
+    .footer-social a { width: 25px; height: 25px; display: grid; place-items: center; color: #c9c0b2; border: 1px solid #3b3832; border-radius: 50%; }
+    .map-preview { min-height: 145px; height: 100%; position: relative; border: 1px solid #33302a; overflow: hidden; background-color: #171a18; background-image: linear-gradient(30deg, transparent 46%, rgba(196,185,158,.15) 47%, rgba(196,185,158,.15) 49%, transparent 50%), linear-gradient(115deg, transparent 43%, rgba(196,185,158,.12) 44%, rgba(196,185,158,.12) 46%, transparent 47%), linear-gradient(90deg, transparent 48%, rgba(196,185,158,.12) 49%, rgba(196,185,158,.12) 51%, transparent 52%), linear-gradient(0deg, transparent 48%, rgba(196,185,158,.12) 49%, rgba(196,185,158,.12) 51%, transparent 52%); background-size: 85px 80px, 110px 100px, 56px 56px, 56px 56px; }
+    .map-preview::before { content: ''; position: absolute; width: 70%; height: 2px; background: rgba(201,164,95,.45); transform: rotate(-24deg); left: 13%; top: 52%; box-shadow: 0 13px 0 rgba(201,164,95,.22); }
+    .map-pin { position: absolute; left: 50%; top: 38%; transform: translate(-50%,-50%); color: var(--gold-light); font-size: 25px; filter: drop-shadow(0 3px 5px #000); }
+    .map-label { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px; text-align: center; background: linear-gradient(0deg, rgba(0,0,0,.9), transparent); color: #e9dfcb; font-size: 8px; text-transform: uppercase; letter-spacing: 1px; }
+    .hours-list { list-style: none; margin: 0; padding: 0; }
+    .hours-list li { display: flex; justify-content: space-between; gap: 5px; padding: 5px 0; border-bottom: 1px solid #24221e; }
+    .newsletter { display: flex; margin-top: 10px; }
+    .newsletter input { min-width: 0; width: 100%; background: #111; border: 1px solid #37332c; color: #eee; padding: 9px; font-size: 8px; outline: none; }
+    .newsletter button { flex: 0 0 37px; border: 0; background: var(--gold); color: #17110a; cursor: pointer; font-weight: 900; }
+    .footer-bottom { border-top: 1px solid #26231e; padding: 12px 0; display: flex; justify-content: space-between; gap: 12px; color: #716c63; font-size: 8px; }
+    .footer-bottom a { font-size: 8px; margin-left: 12px; }
+
+    /* Modal, toast and floating action */
+    .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.93); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(100%, 1000px); max-height: 82vh; object-fit: contain; border: 1px solid #51432a; box-shadow: 0 20px 70px #000; }
+    .lightbox-close { position: absolute; right: 22px; top: 17px; width: 42px; height: 42px; border: 1px solid #5a4a30; background: #111; color: var(--gold-light); border-radius: 50%; font-size: 24px; cursor: pointer; }
+    .toast { position: fixed; z-index: 120; bottom: 22px; left: 50%; transform: translate(-50%, 20px); background: #17150f; border: 1px solid var(--gold-dark); color: #f2e7d1; padding: 12px 18px; border-radius: 3px; font-size: 10px; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: .25s; max-width: calc(100% - 30px); text-align: center; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .whatsapp-float { position: fixed; z-index: 40; right: 18px; bottom: 18px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; color: #10140e; background: #b9a06a; box-shadow: 0 8px 25px rgba(0,0,0,.45); font-size: 22px; transition: transform .2s; }
+    .whatsapp-float:hover { transform: translateY(-4px) scale(1.04); }
+
+    @media (min-width: 1500px) { .hero-inner, .container { max-width: 1390px; } }
+    @media (max-width: 1050px) {
+      .container { width: min(100% - 38px, var(--max)); }
+      .nav { gap: 13px; }
+      .nav a { font-size: 8px; }
+      .header-phone { display: none; }
+      .hero-inner { gap: 35px; }
+      .card-grid, .barber-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .service-photo { height: 170px; }
+      .barber-photo { height: 210px; }
+      .gallery-item { height: 120px; }
+      .step { gap: 6px; }
+      .step small { display: none; }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 67px; }
+      .container { width: calc(100% - 30px); }
+      .site-header { height: 66px; }
+      .brand { min-width: auto; }
+      .brand-mark { width: 30px; height: 30px; font-size: 19px; }
+      .brand-name strong { font-size: 20px; }
+      .header-actions { margin-left: auto; }
+      .header-book { display: none; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav { position: absolute; top: 65px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; background: rgba(7,7,7,.98); border-bottom: 1px solid #3a3021; padding: 8px 15px 14px; box-shadow: 0 15px 30px #000; }
+      .nav.open { display: flex; }
+      .nav a { padding: 13px 5px; border-bottom: 1px solid #222; font-size: 10px; }
+      .hero { min-height: auto; }
+      .hero::before { background-position: 60% center; }
+      .hero::after { background: linear-gradient(90deg, rgba(4,4,4,.93), rgba(4,4,4,.68)), linear-gradient(0deg, #070707 0%, transparent 35%); }
+      .hero-inner { min-height: auto; grid-template-columns: 1fr; gap: 22px; padding-top: 48px; padding-bottom: 25px; }
+      .hero-copy { padding: 0; }
+      .hero h1 { font-size: clamp(55px, 14vw, 78px); }
+      .hero-script { font-size: 28px; }
+      .hero-desc { max-width: 250px; }
+      .hero-trust { margin-top: 27px; gap: 15px 20px; }
+      .trust-item { min-width: 125px; }
+      .quick-book { justify-self: stretch; max-width: none; padding: 18px; }
+      .steps { grid-template-columns: repeat(3, 1fr); padding: 5px 0; }
+      .step { min-height: 52px; justify-content: flex-start; border-bottom: 1px solid rgba(255,255,255,.05); }
+      .step:nth-child(3) { border-right: 0; }
+      .step:nth-child(n+4) { border-bottom: 0; }
+      .step b { font-size: 7px; }
+      .section { padding-top: 27px; }
+      .section-title { font-size: 26px; }
+      .section-head { margin-bottom: 13px; }
+      .card-grid, .barber-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .service-photo { height: 145px; }
+      .barber-photo { height: 185px; }
+      .service-info { padding: 9px; }
+      .service-info h3 { font-size: 17px; }
+      .service-info p { font-size: 8px; }
+      .booking-layout { grid-template-columns: 1fr; }
+      .package-grid { min-height: 200px; }
+      .calendar-content { grid-template-columns: minmax(0, 1fr) minmax(130px, .8fr); gap: 10px; }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+      .gallery-item { height: 115px; }
+      .review-membership { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .blog-photo { height: 135px; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 20px 14px; }
+      .map-preview { min-height: 130px; }
+    }
+    @media (max-width: 430px) {
+      .hero h1 { font-size: 54px; }
+      .hero-script { font-size: 25px; }
+      .hero-trust { display: grid; grid-template-columns: 1fr 1fr; }
+      .step { padding-inline: 4px; gap: 5px; }
+      .step-icon { width: 23px; height: 23px; font-size: 10px; }
+      .card-grid, .barber-grid { gap: 7px; }
+      .service-photo { height: 124px; }
+      .barber-photo { height: 152px; }
+      .service-info h3 { font-size: 16px; }
+      .service-bottom { align-items: flex-start; flex-direction: column; }
+      .mini-btn { width: 100%; }
+      .package-grid { grid-template-columns: 1fr; }
+      .package { min-height: 185px; }
+      .calendar-panel, .pricing-panel { padding: 13px; }
+      .calendar-content { grid-template-columns: 1fr; }
+      .time-grid { grid-template-columns: repeat(3, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .review-card p { min-height: 0; }
+      .membership-panel { grid-template-columns: 1fr 95px; padding: 14px; }
+      .member-card { height: 82px; padding: 10px 5px; }
+      .member-card strong { font-size: 14px; }
+      .blog-photo { height: 108px; }
+      .blog-content h3 { font-size: 16px; }
+      .footer-main { grid-template-columns: 1fr; }
+      .map-preview { min-height: 160px; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="REIGN Barber Co. home">
+        <span class="brand-mark"><span>R</span></span>
+        <span class="brand-name"><strong>REIGN</strong><small>BARBER CO.</small></span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Main navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#services">Services</a>
+        <a href="#barbers">Our Barbers</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <span class="header-phone"><b>☎</b> +55 (84) 99999-9999</span>
+        <a href="#booking" class="gold-btn header-book">Book Appointment <span>↗</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="hero-kicker">The art of looking sharp</div>
+          <h1><span>Elevate</span><span>Your Look.</span></h1>
+          <div class="hero-script">Be your best.</div>
+          <p class="hero-desc">Precision cuts. Premium service.<br>Unmatched experience.</p>
+          <div class="hero-buttons">
+            <a class="gold-btn" href="#booking">Book Appointment <span>▣</span></a>
+            <a class="outline-btn" href="#services">View Services</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item"><span class="trust-icon">☆</span><span><b>Top Rated</b><small>5-star reviews</small></span></div>
+            <div class="trust-item"><span class="trust-icon">♙</span><span><b>Expert Barbers</b><small>Skilled professionals</small></span></div>
+            <div class="trust-item"><span class="trust-icon">♕</span><span><b>Premium Products</b><small>Only the best</small></span></div>
+            <div class="trust-item"><span class="trust-icon">✧</span><span><b>Clean & Safe</b><small>Hygiene first</small></span></div>
+          </div>
+        </div>
+
+        <form class="quick-book" id="quickBooking">
+          <h2>Book Your Appointment</h2>
+          <p class="small-note">Your next great look starts here.</p>
+          <div class="field"><label for="quickService">Select Service</label><select id="quickService" required><option value="Haircut">Haircut</option><option value="Beard Trim">Beard Trim</option><option value="Hair & Beard">Hair & Beard</option><option value="Shave">Shave</option><option value="Hair Color">Hair Color</option><option value="Kids Cut">Kids Cut</option></select></div>
+          <div class="field"><label for="quickBarber">Select Barber</label><select id="quickBarber" required><option value="Any available barber">Any available barber</option><option>Alexander</option><option>Michael</option><option>David</option><option>James</option><option>Chris</option><option>Tyler</option></select></div>
+          <div class="field"><label for="quickDate">Date</label><input type="date" id="quickDate" required></div>
+          <div class="field"><label for="quickTime">Preferred Time</label><select id="quickTime" required><option value="09:00 AM">9:00 AM</option><option value="10:00 AM">10:00 AM</option><option value="11:00 AM">11:00 AM</option><option value="12:00 PM">12:00 PM</option><option value="01:00 PM">1:00 PM</option><option value="02:00 PM">2:00 PM</option><option value="03:00 PM">3:00 PM</option><option value="04:00 PM">4:00 PM</option><option value="05:00 PM">5:00 PM</option><option value="06:00 PM">6:00 PM</option><option value="07:00 PM">7:00 PM</option></select></div>
+          <div class="field"><label for="quickPhone">Phone Number</label><input type="tel" id="quickPhone" placeholder="Your phone number" required></div>
+          <button class="gold-btn" type="submit">Check Availability <span>→</span></button>
+          <p class="quick-foot">No payment required to request a booking.</p>
+        </form>
+      </div>
+    </section>
+
+    <div class="steps-wrap">
+      <div class="container steps">
+        <div class="step"><span class="step-icon">▣</span><span><b>Book Now</b><small>Fast & easy</small></span></div>
+        <div class="step"><span class="step-icon">♙</span><span><b>Choose Barber</b><small>Pick your style</small></span></div>
+        <div class="step"><span class="step-icon">✂</span><span><b>Select Service</b><small>Tailored to you</small></span></div>
+        <div class="step"><span class="step-icon">◷</span><span><b>Pick Time</b><small>What works best</small></span></div>
+        <div class="step"><span class="step-icon">✓</span><span><b>Confirm</b><small>You're all set</small></span></div>
+        <div class="step"><span class="step-icon">♕</span><span><b>Relax & Enjoy</b><small>Sit back and be fresh</small></span></div>
+      </div>
+    </div>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head"><div><h2 class="section-title">Our Services</h2><p class="section-sub">Premium grooming, tailored to your style.</p></div><a class="view-link" href="#pricing">View All Services <span>→</span></a></div>
+        <div class="card-grid">
+          <article class="service-card"><div class="service-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=82" alt="Men's haircut"><span class="service-symbol">✂</span></div><div class="service-info"><h3>Haircut</h3><p>Classic & modern styles</p><div class="service-bottom"><span class="price">$35+</span><button class="mini-btn" data-service="Haircut">Book Now</button></div></div></article>
+          <article class="service-card"><div class="service-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=82" alt="Beard trim"><span class="service-symbol">♛</span></div><div class="service-info"><h3>Beard Trim</h3><p>Shape & line</p><div class="service-bottom"><span class="price">$25+</span><button class="mini-btn" data-service="Beard Trim">Book Now</button></div></div></article>
+          <article class="service-card"><div class="service-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=82" alt="Hair and beard grooming"><span class="service-symbol">▣</span></div><div class="service-info"><h3>Hair & Beard</h3><p>Complete grooming</p><div class="service-bottom"><span class="price">$55+</span><button class="mini-btn" data-service="Hair & Beard">Book Now</button></div></div></article>
+          <article class="service-card"><div class="service-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=82" alt="Traditional shave"><span class="service-symbol">♜</span></div><div class="service-info"><h3>Shave</h3><p>Hot towel shave</p><div class="service-bottom"><span class="price">$20+</span><button class="mini-btn" data-service="Shave">Book Now</button></div></div></article>
+          <article class="service-card"><div class="service-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?auto=format&fit=crop&w=700&q=82" alt="Hair styling"><span class="service-symbol">♨</span></div><div class="service-info"><h3>Hair Color</h3><p>Refresh your look</p><div class="service-bottom"><span class="price">$70+</span><button class="mini-btn" data-service="Hair Color">Book Now</button></div></div></article>
+          <article class="service-card"><div class="service-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=82" alt="Kids haircut"><span class="service-symbol">♧</span></div><div class="service-info"><h3>Kids Cut</h3><p>Up to 12 years</p><div class="service-bottom"><span class="price">$25+</span><button class="mini-btn" data-service="Kids Cut">Book Now</button></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="barbers">
+      <div class="container">
+        <div class="section-head"><div><h2 class="section-title">Our Barbers</h2><p class="section-sub">The hands behind every great look.</p></div><a class="view-link" href="#booking">View All Barbers <span>→</span></a></div>
+        <div class="barber-grid">
+          <article class="barber-card"><div class="barber-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=82" alt="Alexander, master barber"></div><div class="barber-info"><h3>Alexander</h3><p>Master Barber</p><div class="stars">★★★★★</div><div class="socials"><a href="#contact" aria-label="Instagram">◎</a><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="Website">◉</a></div></div></article>
+          <article class="barber-card"><div class="barber-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=82" alt="Michael, senior barber"></div><div class="barber-info"><h3>Michael</h3><p>Senior Barber</p><div class="stars">★★★★★</div><div class="socials"><a href="#contact">◎</a><a href="#contact">f</a><a href="#contact">◉</a></div></div></article>
+          <article class="barber-card"><div class="barber-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=82" alt="David, style specialist"></div><div class="barber-info"><h3>David</h3><p>Style Specialist</p><div class="stars">★★★★★</div><div class="socials"><a href="#contact">◎</a><a href="#contact">f</a><a href="#contact">◉</a></div></div></article>
+          <article class="barber-card"><div class="barber-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=82" alt="James, fade expert"></div><div class="barber-info"><h3>James</h3><p>Fade Expert</p><div class="stars">★★★★★</div><div class="socials"><a href="#contact">◎</a><a href="#contact">f</a><a href="#contact">◉</a></div></div></article>
+          <article class="barber-card"><div class="barber-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=600&q=82" alt="Chris, beard specialist"></div><div class="barber-info"><h3>Chris</h3><p>Beard Specialist</p><div class="stars">★★★★★</div><div class="socials"><a href="#contact">◎</a><a href="#contact">f</a><a href="#contact">◉</a></div></div></article>
+          <article class="barber-card"><div class="barber-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=82&sat=-20" alt="Tyler, color specialist"></div><div class="barber-info"><h3>Tyler</h3><p>Color Specialist</p><div class="stars">★★★★★</div><div class="socials"><a href="#contact">◎</a><a href="#contact">f</a><a href="#contact">◉</a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container booking-layout">
+        <div class="pricing-panel">
+          <div class="panel-heading"><h3>Pricing & Packages</h3><a class="view-link" href="#services">View All <span>→</span></a></div>
+          <div class="package-grid">
+            <article class="package"><h4>Classic Cut</h4><div class="package-price">$35</div><small>Perfect everyday look</small><ul><li>Haircut</li><li>Style Finish</li><li>Consultation</li></ul><button class="outline-btn" data-package="Classic Cut">Book Now</button></article>
+            <article class="package featured"><span class="popular">Popular</span><h4>Premium</h4><div class="package-price">$65</div><small>The complete experience</small><ul><li>Haircut</li><li>Beard Trim</li><li>Hot Towel</li><li>Style Finish</li></ul><button class="gold-btn" data-package="Premium">Book Now</button></article>
+            <article class="package"><h4>Royal Treatment</h4><div class="package-price">$95</div><small>Luxury from start to finish</small><ul><li>Haircut</li><li>Beard Trim</li><li>Hot Towel Shave</li><li>Head Massage</li><li>Style Finish</li></ul><button class="outline-btn" data-package="Royal Treatment">Book Now</button></article>
+          </div>
+        </div>
+
+        <div class="calendar-panel" id="booking">
+          <div class="panel-heading"><h3>Online Booking</h3><span>Step 1 of 3&nbsp; ● ○ ○</span></div>
+          <div class="calendar-content">
+            <div>
+              <div class="calendar-top"><strong id="monthLabel">Month 2026</strong><div class="calendar-nav"><button type="button" id="prevMonth" aria-label="Previous month">‹</button><button type="button" id="nextMonth" aria-label="Next month">›</button></div></div>
+              <div class="weekdays"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+              <div class="days" id="calendarDays"></div>
+            </div>
+            <div>
+              <h4 class="times-title">Select Time</h4>
+              <div class="time-grid" id="timeGrid">
+                <button class="time-btn" type="button">9:00 AM</button><button class="time-btn" type="button">10:00 AM</button><button class="time-btn" type="button">11:00 AM</button><button class="time-btn" type="button">12:00 PM</button><button class="time-btn" type="button">1:00 PM</button><button class="time-btn" type="button">2:00 PM</button><button class="time-btn" type="button">3:00 PM</button><button class="time-btn" type="button">4:00 PM</button><button class="time-btn" type="button">5:00 PM</button><button class="time-btn" type="button">6:00 PM</button><button class="time-btn" type="button">7:00 PM</button>
+              </div>
+              <p class="time-hint">Available slots can be confirmed by our team.</p>
+            </div>
+          </div>
+          <div class="booking-details">
+            <div class="field"><label for="bookingName">Your Name</label><input type="text" id="bookingName" placeholder="Full name" autocomplete="name"></div>
+            <div class="field"><label for="bookingPhone">Phone Number</label><input type="tel" id="bookingPhone" placeholder="(00) 00000-0000" autocomplete="tel"></div>
+          </div>
+          <button class="gold-btn calendar-submit" type="button" id="confirmBooking">Confirm Appointment <span>→</span></button>
+          <p class="selected-summary" id="selectedSummary">Choose a date and time to continue.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head"><div><h2 class="section-title">Gallery</h2><p class="section-sub">Follow us <span class="gold">@reign.barbers</span></p></div><div style="display:flex;gap:8px"><button class="outline-btn gallery-prev" aria-label="Scroll gallery left">‹</button><button class="outline-btn gallery-next" aria-label="Scroll gallery right">›</button></div></div>
+        <div class="gallery-grid" id="galleryGrid">
+          <button class="gallery-item"><img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=82" alt="Luxury barbershop interior"></button>
+          <button class="gallery-item"><img loading="lazy" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=82" alt="Barber precision haircut"></button>
+          <button class="gallery-item"><img loading="lazy" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=82" alt="Fresh haircut detail"></button>
+          <button class="gallery-item"><img loading="lazy" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=82" alt="Barber styling hair"></button>
+          <button class="gallery-item"><img loading="lazy" src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?auto=format&fit=crop&w=700&q=82" alt="Men's grooming"></button>
+          <button class="gallery-item"><img loading="lazy" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=82" alt="Barbershop details"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container review-membership">
+        <div class="reviews-panel">
+          <div class="section-head"><div><h2 class="section-title">Client Reviews</h2></div><a class="view-link" href="#contact">View All Reviews <span>→</span></a></div>
+          <div class="reviews-grid">
+            <article class="review-card"><div class="stars">★★★★★</div><p>“Best barber shop in town! Great atmosphere and amazing attention to detail.”</p><div class="review-author"><span class="avatar">J</span><span><b>Jason</b><small>Regular Client</small></span></div></article>
+            <article class="review-card"><div class="stars">★★★★★</div><p>“Always leave feeling fresh and confident. Highly recommend!”</p><div class="review-author"><span class="avatar">B</span><span><b>Brandon</b><small>Regular Client</small></span></div></article>
+            <article class="review-card"><div class="stars">★★★★★</div><p>“The barbers are true professionals. The best service every time.”</p><div class="review-author"><span class="avatar">D</span><span><b>Daniel</b><small>Regular Client</small></span></div></article>
+          </div>
+          <div class="review-dots"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="membership-panel">
+          <div class="membership-copy"><div class="membership-title"><span>♛</span><h3>REIGN Membership</h3></div><p>Join our membership and enjoy exclusive benefits.</p><ul><li>20% OFF all services</li><li>Priority booking</li><li>Exclusive member offers</li><li>Birthday special</li><li>Members-only events</li></ul><a class="gold-btn" href="#contact">Join Now <span>→</span></a></div>
+          <div class="member-card"><div class="crown">♛</div><strong>REIGN</strong><small>BARBER CO.</small><em>MEMBER CARD</em></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tips">
+      <div class="container">
+        <div class="section-head"><div><h2 class="section-title">Tips & Education</h2><p class="section-sub">A little knowledge goes a long way.</p></div><a class="view-link" href="#tips">View All Articles <span>→</span></a></div>
+        <div class="blog-grid">
+          <article class="blog-card"><div class="blog-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=82" alt="Haircut style"></div><div class="blog-content"><time>Apr 20, 2026</time><h3>How to Keep Your Hair Fresh Between Cuts</h3><p>Simple tips to keep your style looking sharp every day.</p><a class="read-more" href="#booking">Read More →</a></div></article>
+          <article class="blog-card"><div class="blog-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=82" alt="Beard grooming"></div><div class="blog-content"><time>Apr 18, 2026</time><h3>Beard Care Tips Every Man Should Know</h3><p>Build a simple routine for a cleaner, healthier beard.</p><a class="read-more" href="#booking">Read More →</a></div></article>
+          <article class="blog-card"><div class="blog-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=82" alt="Barber styling a haircut"></div><div class="blog-content"><time>Apr 15, 2026</time><h3>Choosing the Right Hairstyle for You</h3><p>Find the cut that fits your face shape and personality.</p><a class="read-more" href="#booking">Read More →</a></div></article>
+          <article class="blog-card"><div class="blog-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=82" alt="Hot towel shave"></div><div class="blog-content"><time>Apr 12, 2026</time><h3>Benefits of Regular Hot Towel Shaves</h3><p>Discover a classic ritual that makes all the difference.</p><a class="read-more" href="#booking">Read More →</a></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container footer-main">
+      <div>
+        <a href="#home" class="brand footer-logo"><span class="brand-mark"><span>R</span></span><span class="brand-name"><strong>REIGN</strong><small>BARBER CO.</small></span></a>
+        <h3>Visit Us</h3>
+        <p>123 Barber Street</p><p>Ceará-Mirim, RN, Brazil</p><p>+55 (84) 99999-9999</p><p>hello@reignbarbers.com</p>
+        <div class="footer-social"><a href="#contact" aria-label="Instagram">◎</a><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="TikTok">♪</a><a href="#contact" aria-label="YouTube">▶</a></div>
+      </div>
+      <a class="map-preview" href="https://www.google.com/maps/search/?api=1&query=barbershop+Cear%C3%A1-Mirim+RN" target="_blank" rel="noopener" aria-label="Open map directions"><span class="map-pin">♟</span><span class="map-label">Get Directions ↗</span></a>
+      <div><h3>Hours</h3><ul class="hours-list"><li><span>Monday - Saturday</span><span>9 AM - 8 PM</span></li><li><span>Sunday</span><span>10 AM - 6 PM</span></li></ul><p style="margin-top:10px">Walk-ins are welcome, but appointments are recommended.</p></div>
+      <div><h3>Quick Links</h3><p><a href="#services">Services</a> · <a href="#barbers">Barbers</a> · <a href="#pricing">Booking</a></p></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> REIGN Barber Co. All rights reserved.</span><span><a href="#contact">Privacy Policy</a><a href="#contact">Terms & Conditions</a></span></div>
+  </footer>
+
+  <a class="whatsapp-float" id="whatsappFloat" href="#booking" aria-label="Book on WhatsApp">✆</a>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image"><button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button><img id="lightboxImage" src="" alt="Expanded gallery image"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* EDIT HERE: put your WhatsApp number with country code, digits only. Example: 5584999999999 */
+    const WHATSAPP_NUMBER = '5584999999999';
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+    const toast = (message) => {
+      const el = $('#toast');
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => el.classList.remove('show'), 3200);
+    };
+    const toWhatsApp = (message) => {
+      const number = WHATSAPP_NUMBER.replace(/\D/g, '');
+      if (!number || number === '5584999999999') {
+        toast('Configure seu número real do WhatsApp em WHATSAPP_NUMBER no final do arquivo.');
+        return;
+      }
+      const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    };
+    const formatDate = (date) => new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' }).format(date);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const dateToISO = (date) => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+
+    // Mobile navigation
+    const menuToggle = $('#menuToggle');
+    const mainNav = $('#mainNav');
+    menuToggle.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    $$('#mainNav a').forEach(link => link.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Top quick booking date minimum
+    $('#quickDate').min = dateToISO(today);
+    $('#quickDate').value = dateToISO(today);
+
+    // Calendar and available times
+    let viewedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    let chosenDate = null;
+    let chosenTime = '';
+    const timeSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM', '7:00 PM'];
+    const calendarDays = $('#calendarDays');
+    function renderCalendar() {
+      const year = viewedMonth.getFullYear();
+      const month = viewedMonth.getMonth();
+      $('#monthLabel').textContent = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(viewedMonth);
+      $('#prevMonth').disabled = year === today.getFullYear() && month === today.getMonth();
+      calendarDays.innerHTML = '';
+      const firstDay = new Date(year, month, 1).getDay();
+      const lastDate = new Date(year, month + 1, 0).getDate();
+      for (let i = 0; i < firstDay; i++) {
+        const blank = document.createElement('span');
+        blank.className = 'day empty';
+        calendarDays.appendChild(blank);
+      }
+      for (let day = 1; day <= lastDate; day++) {
+        const date = new Date(year, month, day);
+        date.setHours(0,0,0,0);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'day';
+        button.textContent = day;
+        button.disabled = date < today; // Past dates cannot be selected.
+        if (chosenDate && dateToISO(date) === dateToISO(chosenDate)) button.classList.add('selected');
+        button.addEventListener('click', () => {
+          chosenDate = date;
+          renderCalendar();
+          updateSummary();
+        });
+        calendarDays.appendChild(button);
+      }
+    }
+    function updateSummary() {
+      const dateText = chosenDate ? formatDate(chosenDate) : 'No date selected';
+      const timeText = chosenTime || 'No time selected';
+      $('#selectedSummary').textContent = `${dateText} · ${timeText}`;
+    }
+    $('#prevMonth').addEventListener('click', () => { viewedMonth = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth()-1, 1); renderCalendar(); });
+    $('#nextMonth').addEventListener('click', () => { viewedMonth = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth()+1, 1); renderCalendar(); });
+    $('#timeGrid').innerHTML = timeSlots.map(time => `<button class="time-btn" type="button" data-time="${time}">${time}</button>`).join('');
+    $$('.time-btn', $('#timeGrid')).forEach(button => button.addEventListener('click', () => {
+      $$('.time-btn', $('#timeGrid')).forEach(item => item.classList.remove('selected'));
+      button.classList.add('selected');
+      chosenTime = button.dataset.time;
+      updateSummary();
+    }));
+    renderCalendar();
+
+    // Service cards and packages connect to the booking form.
+    function selectService(service) {
+      const quickService = $('#quickService');
+      const match = [...quickService.options].find(option => option.value === service || option.textContent === service);
+      if (match) quickService.value = match.value;
+      $('#booking').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast(`${service} selected. Choose your date and time.`);
+    }
+    $$('[data-service]').forEach(button => button.addEventListener('click', () => selectService(button.dataset.service)));
+    $$('[data-package]').forEach(button => button.addEventListener('click', () => {
+      const packageName = button.dataset.package;
+      const packageServices = { 'Classic Cut': 'Haircut', 'Premium': 'Hair & Beard', 'Royal Treatment': 'Hair & Beard' };
+      selectService(packageServices[packageName] || 'Haircut');
+    }));
+
+    // Quick booking opens WhatsApp with the selected details.
+    $('#quickBooking').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const service = $('#quickService').value;
+      const barber = $('#quickBarber').value;
+      const dateValue = $('#quickDate').value;
+      const time = $('#quickTime').value;
+      const phone = $('#quickPhone').value.trim();
+      if (!dateValue || !phone) return toast('Please complete the date and phone number.');
+      const date = new Date(`${dateValue}T12:00:00`);
+      const message = `Hello REIGN Barber Co.! I'd like to request an appointment.\n\nService: ${service}\nBarber: ${barber}\nDate: ${formatDate(date)}\nTime: ${time}\nPhone: ${phone}\n\nPlease confirm availability.`;
+      toWhatsApp(message);
+    });
+
+    // Main calendar booking opens WhatsApp.
+    $('#confirmBooking').addEventListener('click', () => {
+      const name = $('#bookingName').value.trim();
+      const phone = $('#bookingPhone').value.trim();
+      if (!chosenDate) return toast('Please select an appointment date.');
+      if (!chosenTime) return toast('Please select an available time.');
+      if (!name || !phone) return toast('Please enter your name and phone number.');
+      const service = $('#quickService').value;
+      const barber = $('#quickBarber').value;
+      const message = `Hello REIGN Barber Co.! I'd like to confirm a booking request.\n\nName: ${name}\nPhone: ${phone}\nService: ${service}\nBarber: ${barber}\nDate: ${formatDate(chosenDate)}\nTime: ${chosenTime}\n\nPlease confirm my appointment.`;
+      toWhatsApp(message);
+    });
+
+    // Newsletter demo: no backend connected yet.
+    $('#newsletter').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const email = $('#newsletterEmail').value.trim();
+      if (email) {
+        toast('Thanks for subscribing! Connect a mailing service to save subscribers.');
+        event.target.reset();
+      }
+    });
+
+    // Gallery lightbox.
+    const lightbox = $('#lightbox');
+    const lightboxImage = $('#lightboxImage');
+    $$('.gallery-item').forEach(item => item.addEventListener('click', () => {
+      const image = $('img', item);
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+      lightbox.classList.add('open');
+      document.body.classList.add('no-scroll');
+    }));
+    function closeLightbox() { lightbox.classList.remove('open'); document.body.classList.remove('no-scroll'); }
+    $('#lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
+
+    // Gallery arrows shift the row on narrow screens.
+    let galleryIndex = 0;
+    const galleryItems = $$('.gallery-item');
+    function openGalleryAt(index) {
+      galleryIndex = (index + galleryItems.length) % galleryItems.length;
+      const image = $('img', galleryItems[galleryIndex]);
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+      lightbox.classList.add('open');
+      document.body.classList.add('no-scroll');
+    }
+    $('.gallery-prev').addEventListener('click', () => openGalleryAt(galleryIndex - 1));
+    $('.gallery-next').addEventListener('click', () => openGalleryAt(galleryIndex + 1));
+    $('#year').textContent = new Date().getFullYear();
+
+    // Floating WhatsApp booking shortcut.
+    $('#whatsappFloat').addEventListener('click', event => {
+      event.preventDefault();
+      toWhatsApp('Hello REIGN Barber Co.! I would like to book an appointment. Please send me the available times.');
+    });
+  </script>
+</body>
+</html>
